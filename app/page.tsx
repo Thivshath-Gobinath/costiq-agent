@@ -108,9 +108,10 @@ export default function Home() {
         alignItems: "center",
         padding: "48px 24px 72px",
         position: "relative",
+        // NO overflow:hidden — prevents bottom content from being clipped
       }}>
 
-        {/* Subtle radial glow — clipped inside its own layer */}
+        {/* Subtle radial glow — clipped inside its own layer so it doesn't affect layout */}
         <div style={{
           position: "absolute",
           inset: 0,
@@ -130,32 +131,55 @@ export default function Home() {
           }} />
         </div>
 
-        {/* ── Logo — SVG, top-left, transparent background ─────────── */}
-        {/* Container clips the square SVG to show just the logo content area.
-            The SVG is 768×768 with the logo centred; we shift it up to crop
-            the internal top/bottom padding and match the current visual ratio. */}
+        {/* ── Logo ─────────────────────────────────────────────────── */}
         <div style={{
-          position: "relative", zIndex: 1,
-          alignSelf: "flex-start",
-          paddingBottom: 40,
-          width: 150,
-          height: 52,
-          overflow: "hidden",
+          position: "relative",
+          zIndex: 1,
+          background: "#fff",
+          borderRadius: 18,
+          padding: "14px 32px",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: "0 4px 28px rgba(0,0,0,0.28)",
+          marginBottom: 44,
+          minWidth: 240,
+          minHeight: 72,
         }}>
           <Image
-            src="/logo.svg"
+            src="/logo.png"
             alt="COSTIQ Professionals"
-            width={150}
-            height={150}
+            width={200}
+            height={52}
             priority
-            style={{
-              width: 150,
-              height: 150,
-              objectFit: "contain",
-              marginTop: -36,   /* crop top padding from square SVG */
-              display: "block",
-            }}
+            style={{ objectFit: "contain", width: "100%", height: "auto", maxWidth: 200, display: "block" }}
           />
+        </div>
+
+        {/* ── Eyebrow ───────────────────────────────────────────────── */}
+        <div style={{
+          position: "relative", zIndex: 1,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 8,
+          background: "rgba(30,190,105,0.12)",
+          border: "1px solid rgba(30,190,105,0.28)",
+          borderRadius: 980,
+          padding: "6px 16px",
+          marginBottom: 24,
+        }}>
+          <span style={{
+            width: 7, height: 7, borderRadius: "50%",
+            background: "#1EBE69",
+            display: "inline-block",
+            boxShadow: "0 0 6px 2px rgba(30,190,105,0.5)",
+          }} />
+          <span style={{
+            fontFamily: "var(--font-text)", fontSize: 13, fontWeight: 600,
+            color: "#1EBE69", letterSpacing: "0.08em", textTransform: "uppercase",
+          }}>
+            AI Advisory · Live
+          </span>
         </div>
 
         {/* ── Headline ──────────────────────────────────────────────── */}
@@ -164,7 +188,7 @@ export default function Home() {
           color: "#fff",
           textAlign: "center",
           maxWidth: 680,
-          marginBottom: 12,
+          marginBottom: 16,
         }}>
           Beyond Numbers.{" "}
           <span style={{ color: "#1EBE69" }}>Toward Impact.</span>
@@ -181,7 +205,7 @@ export default function Home() {
           color: "rgba(255,255,255,0.62)",
           textAlign: "center",
           maxWidth: 480,
-          marginBottom: 32,
+          marginBottom: 44,
         }}>
           Speak directly with your AI contract advisor.
           Expert NEC3 &amp; NEC4 guidance, on demand.
@@ -193,9 +217,9 @@ export default function Home() {
           background: "rgba(255,255,255,0.04)",
           border: "1px solid rgba(255,255,255,0.09)",
           borderRadius: 28,
-          padding: "32px 40px 36px",
+          padding: "40px 36px 40px",
           width: "100%",
-          maxWidth: 460,
+          maxWidth: 420,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -212,7 +236,7 @@ export default function Home() {
             letterSpacing: "0.12em",
             textTransform: "uppercase",
             color: "rgba(255,255,255,0.3)",
-            marginBottom: 20,
+            marginBottom: 32,
           }}>
             Voice Consultation
           </p>
@@ -245,7 +269,7 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          FEATURES — light background
+          FEATURES — light blue-tinted background
       ═══════════════════════════════════════════════════════════════ */}
       <section style={{
         background: "#f0f5fa",
@@ -255,6 +279,15 @@ export default function Home() {
         alignItems: "center",
         gap: 56,
       }}>
+
+        {/* Logo on light bg — mix-blend-mode:multiply removes white background */}
+        <Image
+          src="/logo.png"
+          alt="COSTIQ Professionals"
+          width={130}
+          height={36}
+          style={{ objectFit: "contain", maxHeight: 36, mixBlendMode: "multiply" }}
+        />
 
         {/* Section header */}
         <div style={{ textAlign: "center", maxWidth: 600 }}>
@@ -340,10 +373,10 @@ export default function Home() {
             gap: 24,
             width: "100%",
           }}>
-            <Step n="1" title="Open the app"        desc="No login required. Your advisor is always ready." />
-            <Step n="2" title="Click Start Talking"  desc="Allow microphone access in your browser." />
-            <Step n="3" title="Ask anything"         desc="Speak naturally about your NEC contract query." />
-            <Step n="4" title="Get expert answers"   desc="Instant voice responses with precise guidance." />
+            <Step n="1" title="Open the app"     desc="No login required. Your advisor is always ready." />
+            <Step n="2" title="Click Start Talking" desc="Allow microphone access in your browser." />
+            <Step n="3" title="Ask anything"     desc="Speak naturally about your NEC contract query." />
+            <Step n="4" title="Get expert answers" desc="Instant voice responses with precise guidance." />
           </div>
         </div>
       </section>
@@ -374,8 +407,12 @@ export default function Home() {
           No appointment. No wait. Just speak and receive expert contract guidance in seconds.
         </p>
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
-          <a href="#" className="btn-green">Start Consultation</a>
-          <a href="#" className="btn-outline">Learn more</a>
+          <a href="#" className="btn-green">
+            Start Consultation
+          </a>
+          <a href="#" className="btn-outline">
+            Learn more
+          </a>
         </div>
       </section>
 
@@ -393,13 +430,18 @@ export default function Home() {
         gap: 16,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ width: 90, height: 32, overflow: "hidden", opacity: 0.55, flexShrink: 0 }}>
+          {/* Logo white badge — small, subtle */}
+          <div style={{
+            background: "rgba(255,255,255,0.07)",
+            borderRadius: 8,
+            padding: "5px 10px",
+          }}>
             <Image
-              src="/logo.svg"
+              src="/logo.png"
               alt="COSTIQ"
-              width={90}
-              height={90}
-              style={{ width: 90, height: 90, objectFit: "contain", marginTop: -22, display: "block" }}
+              width={72}
+              height={20}
+              style={{ objectFit: "contain", maxHeight: 20, display: "block", opacity: 0.6 }}
             />
           </div>
           <span style={{
@@ -412,8 +454,8 @@ export default function Home() {
 
         <div style={{ display: "flex", gap: 24 }}>
           {["Privacy", "Terms", "Security"].map((l) => (
-            <a key={l} href="#"
-              style={{ fontFamily: "var(--font-text)", fontSize: 12, textDecoration: "none", color: "rgba(255,255,255,0.3)" }}>
+            <a key={l} href="#" className="text-white/30 hover:text-white/60 transition-colors duration-150"
+              style={{ fontFamily: "var(--font-text)", fontSize: 12, textDecoration: "none" }}>
               {l}
             </a>
           ))}
